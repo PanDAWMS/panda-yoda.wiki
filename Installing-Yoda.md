@@ -70,7 +70,7 @@ cd ..
 git clone git@github.com:PanDAWMS/panda-yoda.git
 cd panda-yoda/pandayoda
 ```
-The `yoda.cfg` configuration file must be edited for local setup. See [Yoda Configuration] for instructions
+The `yoda.cfg` configuration file must be edited for local setup. See [[Yoda Configuration]] for instructions
 
 ### With `pip`
 
