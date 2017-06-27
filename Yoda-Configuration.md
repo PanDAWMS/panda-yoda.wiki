@@ -12,7 +12,7 @@ The `pandayoda/yoda.cfg` file must be configured for your local system. There ar
 * `send_n_eventranges`: This tells the WorkManager how many event ranges to send when a Droid requests event ranges. Typically a value that is divisible by the number of AthenaMP workers on one node is a good choice.
 
 ## `[Droid]`
-* 'yampl_socket_name': This is the yampl server name used and has to vary from node to node. The default is `EventServiceDroid{rank_num}` and Droid will replace the `{rank_num}` with the actual rank number.
+* `yampl_socket_name`: This is the yampl server name used and has to vary from node to node. The default is `EventServiceDroid{rank_num}` and Droid will replace the `{rank_num}` with the actual rank number.
 
 ## `[JobComm]`
 * `get_more_events_threshold`: tells Droid when to retrieve more event ranges. The default is zero, so when droid has handed out all the event ranges it has to AthenaMP workers, it will request more ranges from Yoda. However, one might set this to some higher number to trigger the request sooner in order to avoid AthenaMP workers from waiting with no work to do.
