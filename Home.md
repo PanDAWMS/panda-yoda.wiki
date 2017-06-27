@@ -19,3 +19,11 @@ The Work Manager keeps a list of on going DroidRequests which are threads handli
 
 ## Droid Process Description
 ![Droid Process](https://github.com/PanDAWMS/panda-yoda/blob/master/images/droid_process.png "Droid Process Diagram")
+The Droid process runs on each node of the HPC and launches the actual Athena payload. The Job Manager is responsible for launching the Athena payload as a subprocess and monitoring its status. The Job Manager first requests a job description which defines the payload specifics, input files, etc. If the payload exists, it requests another job description.
+
+The Job Comm communicates with the running AthenaMP workers via the yampl interface. It provides event ranges when requested and also requests event ranges from Yoda when needed. When AthenaMP ranks provide output file information, that information is forwarded to the File Manager for stage-out.
+
+The File Manager stages-out event service files from AthenaMP workers.
+
+## File organization
+
