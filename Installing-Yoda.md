@@ -8,6 +8,7 @@
 ## Installing mpi4py for custom environments like HPCs
 In the case of HPCs like Crays (NERSC/Edison&Cori or ALCF/Theta), first perform a `module swap PrgEnv-intel PrgEnv-gnu` to swap out the intel compilers for the GNU compilers. In this example we assume Cray like compiler wrappers `cc` for `gcc` and `CC` for `g++`. However you should make the `CC=` and `CXX=` point to your local compiler as needed.
 
+```bash
     # Custom build Cython with local compilers for Theta worker nodes
     git clone git@github.com:cython/cython.git
     cd cython
@@ -28,3 +29,4 @@ In the case of HPCs like Crays (NERSC/Edison&Cori or ALCF/Theta), first perform 
     ##  uncomment mpicxx = cxx
     CC=cc CXX=CC python setup.py build
     CC=cc CXX=CC python setup.py install --prefix=/path/to/yoda
+```
