@@ -61,3 +61,18 @@ python setup.py build_ext
 python setup.py install
 cd ..
 ```
+
+## Installing Yoda
+
+### By hand
+
+```bash
+git clone git@github.com:PanDAWMS/panda-yoda.git
+cd panda-yoda/pandayoda
+```
+The `yoda.cfg` configuration file must be edited for local setup. See [Yoda Configuration] for instructions
+
+### With `pip`
+
+Yeah, this might work well in the future, but not yet.
+`pip install git+git://github.com/PanDAWMS/panda-yoda`
