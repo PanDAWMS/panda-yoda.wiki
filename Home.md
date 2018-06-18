@@ -9,13 +9,13 @@ Each Droid is responsible for starting an ATLAS Athena application as described 
 
 ## Yoda Process Description
 ![Yoda Process](https://github.com/PanDAWMS/panda-yoda/blob/master/images/yoda_process.png "Yoda Process Diagram")
-The Yoda process is responsible for communicating with Harvester and responding to requests from Droid processes. Yoda keeps track of work needs to be done and when droid sends a request for work, Yoda provides it or responds that no work remains. This model ensures that Yoda does not need to keep track of all the droid ranks and what work they are each doing. This reduces the memory overhead.
+The Yoda process is responsible for communicating with Harvester and responding to requests from Droid processes. Yoda keeps track of work needing to be done. When Droid sends a request for work, Yoda provides it or responds that no work remains. This model ensures that Yoda does not need to keep track of all the droid ranks and what work they are each doing. This reduces the memory overhead and logical complexity.
 
-The Work Manager thread manages all the work that Yoda has to give to Droid processes.
+Yoda is composed of a few subthreads. The [WorkManager](.../blob/master/pandayoda/yoda/WorkManager.py) thread manages all the work that Yoda has to give to Droid ranks. It can cache requests received from Droid ranks while other threads, like the [shared_file_messenger](.../blob/master/pandayoda/yoda/shared_file_messenger.py), completes requests to Harvester, etc.
 
-Two service threads, GetJob & GetEventRange, are triggered at the start of the Work Manager and whenever a droid request for more jobs or more event ranges is sent. These service threads use the `messenger_plugin_module` specified in the configuration to communicate with Harvester to retrieve work.
+Two service threads, [RequestHarvesterJob](.../blob/master/pandayoda/yoda/RequestHarvesterJob.py) & [RequestHarvesterEventRanges](../blob/master/pandayoda/yoda/RequestHarvesterEventRanges.py), are triggered at the start of the [WorkManager](.../blob/master/pandayoda/yoda/WorkManager.py) and whenever a Droid request for more jobs or more event ranges is sent. These service threads use the `messenger_plugin_module,` specified in the configuration, to communicate with Harvester to retrieve work. Currently only the `shared_file_messenger` is supported, however, we expect to develop a socket based messenger in the future.
 
-The Work Manager keeps a list of on going DroidRequests which are threads handling MPI requests from the droids. The Work Manager always makes sure one Droid Request is in the listening state so that MPI requests are received quickly and not blocked.
+The [WorkManager](.../blob/master/pandayoda/yoda/WorkManager.py) caches requests from Droid ranks which cannot be acted on immediately (see [`self.pending_requests`](.../blob/master/pandayoda/yoda/WorkManager.py#L45).
 
 ## Droid Process Description
 ![Droid Process](https://github.com/PanDAWMS/panda-yoda/blob/master/images/droid_process.png "Droid Process Diagram")
