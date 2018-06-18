@@ -39,11 +39,15 @@ Two service threads inside [WorkManager](../blob/master/pandayoda/yoda/WorkManag
 
 ## Droid Process Description
 ![Droid Process](https://github.com/PanDAWMS/panda-yoda/blob/master/images/droid_process.png "Droid Process Diagram")
-The Droid process runs on each node of the HPC and launches the actual Athena payload. The Job Manager is responsible for launching the Athena payload as a subprocess and monitoring its status. The Job Manager first requests a job description which defines the payload specifics, input files, etc. If the payload exists, it requests another job description.
+The [Droid](../blob/master/pandayoda/droid/Droid.py) process runs on each node of the HPC and launches the actual Athena payload. [Droid](../blob/master/pandayoda/droid/Droid.py) initiates a Job request to Yoda when it first begins. The job description will be provided to both the [TransformManager](../blob/master/pandayoda/droid/TransformManager.py) and the [JobComm](../blob/master/pandayoda/droid/JobComm.py). 
 
-The Job Comm communicates with the running AthenaMP workers via the yampl interface. It provides event ranges when requested and also requests event ranges from Yoda when needed. When AthenaMP ranks provide output file information, that information is forwarded to the File Manager for stage-out.
+### TransformManager
+The [TransformManager](../blob/master/pandayoda/droid/TransformManager.py) is responsible for launching the Athena payload as a subprocess and monitoring its status. The [TransformManager](../blob/master/pandayoda/droid/TransformManager.py) first waits a job description which defines the payload specifics, input files, etc. If the payload exits, this thread exits. The [TransformManager](../blob/master/pandayoda/droid/TransformManager.py) creates the bash script which is run in a python `subprocess.Popen` call. 
 
-The File Manager stages-out event service files from AthenaMP workers.
+The bash script may be run inside a container using the `TransformManager.container_prefix` setting in the configure file. This command will be prepended to the bash script. Make sure `TransformManager.use_container` is set to `true` to use this.
 
-## File organization
+The `TransformManager.ATHENA_PROC_NUMBER` setting in the config file will set the number of AthenaMP workers to use.
 
+### JobComm
+
+The [JobComm](../blob/master/pandayoda/droid/JobComm.py) communicates with the running AthenaMP workers via the [python-yampl](https://github.com/vitillo/python-yampl) interface. It listens on the yampl socket for incoming messages from Athena and responds as needed. When an AthenaMP worker provides output file information, that information is forwarded to Yoda which is in turn relayed to Harvester. AthenaMP requests new Event Ranges and [JobComm](../blob/master/pandayoda/droid/JobComm.py) provides them when available.
