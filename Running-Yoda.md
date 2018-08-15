@@ -5,4 +5,3 @@ Yoda's command line args:
 * `--debug`: Set Logger to DEBUG
 * `--error`: Set Logger to ERROR
 * `--warning`:Set Logger to ERROR
-* `--test-without-harvester`: For testing purposes. If running without harvester. This flag will turn on some behaviors to correct for the fact that Harvester is not present. Not fully functional as of yet. No promises here.
